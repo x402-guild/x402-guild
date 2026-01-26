@@ -1,0 +1,11 @@
+{
+	"complexity": [
+		{ "value": "trivial", "label": "Trivial", "time": "< 1 hour" },
+		{ "value": "simple", "label": "Simple", "time": "1-2 hours" },
+		{ "value": "moderate", "label": "Moderate", "time": "1-2 days" },
+		{ "value": "complex", "label": "Complex", "time": "1-2 weeks" },
+		{ "value": "custom", "label": "Custom", "time": "Varies" }
+	],
+	"sdks": ["typescript", "javascript", "python", "go", "rust", "java"],
+	"documentationQuality": ["comprehensive", "adequate", "minimal", "none"]
+}

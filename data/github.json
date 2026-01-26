@@ -1,0 +1,278 @@
+{
+	"overview": {
+		"dataPeriod": "February 2025 - January 2026",
+		"developers": {
+			"count": 500,
+			"estimate": "281 sampled"
+		},
+		"repos": {
+			"count": 2229,
+			"active": 2090
+		}
+	},
+	"totals": {
+		"commits": 13941,
+		"prsCreated": 4096,
+		"prsMerged": 2818,
+		"issues": 999,
+		"repos": 2229,
+		"mergeRate": "68.8%",
+		"peakMonth": "November 2025",
+		"peakCommits": 3939
+	},
+	"monthly": [
+		{
+			"month": "Feb 2025",
+			"monthKey": "2025-02",
+			"commits": 23,
+			"prsCreated": 10,
+			"prsMerged": 9,
+			"mergeRate": "90.0%",
+			"issues": 3,
+			"repos": 2,
+			"activeDevelopers": 3,
+			"momGrowth": null
+		},
+		{
+			"month": "Mar 2025",
+			"monthKey": "2025-03",
+			"commits": 44,
+			"prsCreated": 7,
+			"prsMerged": 5,
+			"mergeRate": "71.4%",
+			"issues": 1,
+			"repos": 2,
+			"activeDevelopers": 3,
+			"momGrowth": "+91%"
+		},
+		{
+			"month": "Apr 2025",
+			"monthKey": "2025-04",
+			"commits": 87,
+			"prsCreated": 63,
+			"prsMerged": 47,
+			"mergeRate": "74.6%",
+			"issues": 13,
+			"repos": 3,
+			"activeDevelopers": 5,
+			"momGrowth": "+98%"
+		},
+		{
+			"month": "May 2025",
+			"monthKey": "2025-05",
+			"commits": 408,
+			"prsCreated": 103,
+			"prsMerged": 72,
+			"mergeRate": "69.9%",
+			"issues": 35,
+			"repos": 38,
+			"activeDevelopers": 21,
+			"momGrowth": "+369%"
+		},
+		{
+			"month": "Jun 2025",
+			"monthKey": "2025-06",
+			"commits": 313,
+			"prsCreated": 78,
+			"prsMerged": 60,
+			"mergeRate": "76.9%",
+			"issues": 19,
+			"repos": 46,
+			"activeDevelopers": 35,
+			"momGrowth": "-23%"
+		},
+		{
+			"month": "Jul 2025",
+			"monthKey": "2025-07",
+			"commits": 475,
+			"prsCreated": 84,
+			"prsMerged": 54,
+			"mergeRate": "64.3%",
+			"issues": 10,
+			"repos": 34,
+			"activeDevelopers": 16,
+			"momGrowth": "+52%"
+		},
+		{
+			"month": "Aug 2025",
+			"monthKey": "2025-08",
+			"commits": 369,
+			"prsCreated": 139,
+			"prsMerged": 90,
+			"mergeRate": "64.7%",
+			"issues": 47,
+			"repos": 36,
+			"activeDevelopers": 47,
+			"momGrowth": "-22%"
+		},
+		{
+			"month": "Sep 2025",
+			"monthKey": "2025-09",
+			"commits": 719,
+			"prsCreated": 318,
+			"prsMerged": 143,
+			"mergeRate": "45.0%",
+			"issues": 75,
+			"repos": 72,
+			"activeDevelopers": 35,
+			"momGrowth": "+95%"
+		},
+		{
+			"month": "Oct 2025",
+			"monthKey": "2025-10",
+			"commits": 2423,
+			"prsCreated": 641,
+			"prsMerged": 376,
+			"mergeRate": "58.7%",
+			"issues": 142,
+			"repos": 479,
+			"activeDevelopers": 53,
+			"momGrowth": "+237%"
+		},
+		{
+			"month": "Nov 2025",
+			"monthKey": "2025-11",
+			"commits": 3939,
+			"prsCreated": 901,
+			"prsMerged": 680,
+			"mergeRate": "75.5%",
+			"issues": 190,
+			"repos": 691,
+			"activeDevelopers": 66,
+			"momGrowth": "+63%"
+		},
+		{
+			"month": "Dec 2025",
+			"monthKey": "2025-12",
+			"commits": 2314,
+			"prsCreated": 732,
+			"prsMerged": 525,
+			"mergeRate": "71.7%",
+			"issues": 188,
+			"repos": 396,
+			"activeDevelopers": 58,
+			"momGrowth": "-41%"
+		},
+		{
+			"month": "Jan 2026",
+			"monthKey": "2026-01",
+			"commits": 2827,
+			"prsCreated": 1020,
+			"prsMerged": 757,
+			"mergeRate": "74.2%",
+			"issues": 276,
+			"repos": 430,
+			"activeDevelopers": 73,
+			"momGrowth": "+22%"
+		}
+	],
+	"quarterly": [
+		{
+			"quarter": "Q1 2025",
+			"label": "Feb-Mar 2025",
+			"commits": 67,
+			"prsCreated": 17,
+			"prsMerged": 14,
+			"issues": 4,
+			"repos": 4
+		},
+		{
+			"quarter": "Q2 2025",
+			"label": "Apr-Jun 2025",
+			"commits": 808,
+			"prsCreated": 244,
+			"prsMerged": 179,
+			"issues": 67,
+			"repos": 87
+		},
+		{
+			"quarter": "Q3 2025",
+			"label": "Jul-Sep 2025",
+			"commits": 1563,
+			"prsCreated": 541,
+			"prsMerged": 287,
+			"issues": 132,
+			"repos": 142
+		},
+		{
+			"quarter": "Q4 2025",
+			"label": "Oct-Dec 2025",
+			"commits": 8676,
+			"prsCreated": 2274,
+			"prsMerged": 1581,
+			"issues": 520,
+			"repos": 1566
+		},
+		{
+			"quarter": "Q1 2026",
+			"label": "Jan 2026",
+			"commits": 2827,
+			"prsCreated": 1020,
+			"prsMerged": 757,
+			"issues": 276,
+			"repos": 430
+		}
+	],
+	"commits": {
+		"30": {
+			"count": 2827,
+			"percent": "20.3%"
+		},
+		"90": {
+			"count": 9080,
+			"percent": "65.1%"
+		},
+		"180": {
+			"count": 13941,
+			"percent": "100%"
+		}
+	},
+	"pull-requests": {
+		"30": {
+			"count": 1020,
+			"merged": 757,
+			"rate": "74.2%"
+		},
+		"90": {
+			"count": 2653,
+			"merged": 1962,
+			"rate": "74.0%"
+		},
+		"180": {
+			"count": 4096,
+			"merged": 2818,
+			"rate": "68.8%"
+		}
+	},
+	"issues": {
+		"30": {
+			"count": 276,
+			"closed": null,
+			"rate": null
+		},
+		"90": {
+			"count": 654,
+			"closed": 389,
+			"rate": "59.5%"
+		},
+		"180": {
+			"count": 999,
+			"closed": null,
+			"rate": null
+		}
+	},
+	"repos": {
+		"30": {
+			"count": 430,
+			"active": 650
+		},
+		"90": {
+			"count": 1517,
+			"active": 1800
+		},
+		"180": {
+			"count": 2229,
+			"active": 2090
+		}
+	}
+}

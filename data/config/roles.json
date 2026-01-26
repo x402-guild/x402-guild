@@ -1,0 +1,8 @@
+[
+	{ "value": "buyer-client", "label": "Buyer/Client" },
+	{ "value": "seller-server", "label": "Seller/Server" },
+	{ "value": "facilitator", "label": "Facilitator" },
+	{ "value": "discovery", "label": "Discovery" },
+	{ "value": "wallet-key-management", "label": "Wallet/Keys" },
+	{ "value": "agent-runtime-bridge", "label": "Agent Bridge" }
+]

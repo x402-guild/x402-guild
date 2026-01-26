@@ -1,0 +1,155 @@
+[
+	{
+		"value": "client-integration",
+		"label": "Client Integration",
+		"icon": "Code",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "service-endpoint",
+		"label": "Service Endpoint",
+		"icon": "Server",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "infrastructure-tooling",
+		"label": "Infrastructure",
+		"icon": "Zap",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "facilitator",
+		"label": "Facilitator",
+		"icon": "Wallet",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "learning-community",
+		"label": "Learning",
+		"icon": "BookOpen",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "security",
+		"label": "Security",
+		"icon": "Shield",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "compliance",
+		"label": "Compliance",
+		"icon": "FileCheck",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "standard",
+		"label": "Standard",
+		"icon": "FileCode",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "sdk-framework",
+		"label": "SDK/Framework",
+		"icon": "Package",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "payment-infrastructure",
+		"label": "Payments",
+		"icon": "CreditCard",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "mcp-infrastructure",
+		"label": "MCP",
+		"icon": "Plug",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "workflow-automation",
+		"label": "Workflow",
+		"icon": "Workflow",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "content-paywall",
+		"label": "Paywall",
+		"icon": "Lock",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "memory-storage",
+		"label": "Memory",
+		"icon": "Database",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "analytics-monitoring",
+		"label": "Analytics",
+		"icon": "BarChart",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "identity-reputation",
+		"label": "Identity",
+		"icon": "UserCheck",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	},
+	{
+		"value": "aggregator",
+		"label": "Aggregator",
+		"icon": "Layers",
+		"color": "zinc",
+		"bgClass": "dark:bg-white/10 bg-zinc-300",
+		"textClass": "text-theme-bg",
+		"borderClass": "border-white/20"
+	}
+]

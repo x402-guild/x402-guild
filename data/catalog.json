@@ -1,0 +1,3650 @@
+{
+	"schemaVersion": "1.1.0",
+	"lastUpdated": "2026-01-27",
+	"reportVersion": "2026-01",
+	"changelog": [
+		{
+			"date": "2026-01-26",
+			"version": "1.0.0",
+			"changes": ["Initial catalog creation", "Full schema compliance"]
+		}
+	],
+	"projects": [
+		{
+			"slug": "x402-axios",
+			"name": "@x402/axios",
+			"description": "Axios interceptor that automatically handles 402 Payment Required responses by signing payments and retrying requests.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client"],
+			"integrationSide": "client",
+			"networks": ["base", "base-sepolia", "ethereum", "polygon", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402.org",
+				"documentation": "https://www.npmjs.com/package/@x402/axios",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation", "repository"]
+			}
+		},
+		{
+			"slug": "x402-fetch",
+			"name": "@x402/fetch",
+			"description": "Native fetch API wrapper that automatically handles 402 responses with payment signing and transparent retry.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client"],
+			"integrationSide": "client",
+			"networks": ["base", "base-sepolia", "ethereum", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402.org",
+				"documentation": "https://www.npmjs.com/package/x402-fetch",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation", "repository"]
+			}
+		},
+		{
+			"slug": "thirdweb-x402",
+			"name": "thirdweb x402 SDK",
+			"description": "Full-stack x402 SDK supporting 170+ EVM chains and 10,000+ tokens with React hooks and auto permit detection.",
+			"primaryCategory": "client-integration",
+			"secondaryCategories": ["infrastructure-tooling", "facilitator"],
+			"roles": ["buyer-client", "seller-server", "facilitator"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum", "polygon", "arbitrum", "optimism", "avalanche"],
+			"assets": ["USDC", "USDT", "DAI"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://thirdweb.com",
+				"documentation": "https://portal.thirdweb.com/x402",
+				"demo": "https://playground.thirdweb.com/payments/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation", "demo"]
+			}
+		},
+		{
+			"slug": "coinbase-agentkit",
+			"name": "Coinbase AgentKit",
+			"description": "Toolkit for AI agents with native x402 payment capabilities using CDP wallets and spending controls.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "wallet-key-management", "agent-runtime-bridge"],
+			"integrationSide": "client",
+			"networks": ["base", "base-sepolia", "ethereum"],
+			"assets": ["USDC", "ETH"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "python"],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"security": { "spendControls": true },
+			"links": {
+				"website": "https://docs.cdp.coinbase.com/agentkit",
+				"repository": "https://github.com/coinbase/agentkit"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation", "repository"]
+			}
+		},
+		{
+			"slug": "payments-mcp",
+			"name": "Coinbase Payments MCP",
+			"description": "MCP server giving Claude, Gemini, and Codex access to wallets, onramps, and x402 payments with Bazaar discovery.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "wallet-key-management", "discovery", "agent-runtime-bridge"],
+			"integrationSide": "client",
+			"networks": ["base", "base-sepolia"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"security": { "spendControls": true },
+			"links": {
+				"website": "https://www.coinbase.com/developer-platform/discover/launches/payments-mcp",
+				"documentation": "https://docs.cdp.coinbase.com/mcp"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "x402-express",
+			"name": "@x402/express",
+			"description": "Express.js middleware for x402 payment verification and resource gating with one line of code.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base", "base-sepolia", "ethereum", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402.org",
+				"documentation": "https://www.npmjs.com/package/@x402/express",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation", "repository"]
+			}
+		},
+		{
+			"slug": "x402-hono",
+			"name": "@x402/hono",
+			"description": "Hono framework middleware for x402 payments, ideal for Cloudflare Workers edge deployments.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base", "base-sepolia", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/coinbase/x402",
+				"website": "https://x402.org",
+				"documentation": "https://www.npmjs.com/package/@x402/hono"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "cloudflare-agents-sdk",
+			"name": "Cloudflare Agents SDK",
+			"description": "Cloudflare's Agents SDK with native x402 support for Workers and MCP servers, plus deferred payment scheme.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["buyer-client", "seller-server", "agent-runtime-bridge"],
+			"integrationSide": "both",
+			"networks": ["base", "base-sepolia"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://developers.cloudflare.com/agents/",
+				"documentation": "https://developers.cloudflare.com/agents/x402/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "ampersend",
+			"name": "ampersend",
+			"description": "Agent payment management platform from Edge & Node with observability, automation, and compliance controls.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["wallet-key-management", "agent-runtime-bridge"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"security": { "spendControls": true, "receiptLogging": true },
+			"links": {
+				"website": "https://www.ampersend.ai/",
+				"documentation": "https://docs.ampersend.ai"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "coinbase-cdp-facilitator",
+			"name": "CDP Facilitator (Coinbase)",
+			"description": "Official x402 facilitator with fee-free USDC settlement on Base and Solana, KYT/OFAC compliance.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "base-sepolia", "solana", "solana-devnet"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "go", "python"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"security": { "replayProtection": "Nonce-based", "receiptLogging": true },
+			"links": {
+				"website": "https://coinbase.com/developer-platform",
+				"documentation": "https://docs.cdp.coinbase.com/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "thirdweb-facilitator",
+			"name": "thirdweb Facilitator",
+			"description": "Enterprise-grade facilitator supporting 170+ EVM chains and 10,000+ tokens via server wallet settlement.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "ethereum", "polygon", "arbitrum", "optimism", "avalanche"],
+			"assets": ["USDC", "USDT", "DAI"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://thirdweb.com",
+				"documentation": "https://portal.thirdweb.com/x402/facilitator"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "payai-facilitator",
+			"name": "PayAI Facilitator",
+			"description": "Multi-chain facilitator supporting Avalanche, Base, Polygon, Sei, and Solana with no API keys required.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "avalanche", "polygon", "sei", "solana"],
+			"assets": ["USDC", "USDT"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": { "documentationQuality": "comprehensive" },
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://payai.network/",
+				"documentation": "https://docs.payai.network/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website", "documentation"]
+			}
+		},
+		{
+			"slug": "hyperbolic-inference",
+			"name": "Hyperbolic",
+			"description": "GPU inference API with x402 pay-per-millisecond pricing for AI models without API keys or subscriptions.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "python"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://hyperbolic.ai",
+				"documentation": "https://docs.hyperbolic.xyz"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "firecrawl",
+			"name": "Firecrawl",
+			"description": "Web scraping API turning websites into LLM-ready data with x402 pay-per-scrape pricing.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "python"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://firecrawl.dev",
+				"documentation": "https://docs.firecrawl.dev/x402/search"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "neynar",
+			"name": "Neynar",
+			"description": "Farcaster social data API allowing agents to pay per query for cast info and social graph data.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://neynar.com",
+				"documentation": "https://docs.neynar.com/reference/quickstart"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "daydreams-router",
+			"name": "Daydreams Router",
+			"description": "x402-enabled LLM inference router supporting all major providers for pay-per-inference nanoservices.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://daydreams.systems"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "xnuwa",
+			"name": "xNUWA",
+			"description": "x402-native AI client with self-custodied wallet for browsing and paying AI agents automatically.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "wallet-key-management", "discovery"],
+			"integrationSide": "client",
+			"networks": ["base", "base-sepolia"],
+			"assets": ["USDC"],
+			"readiness": "experimental",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": false
+			},
+			"links": {
+				"website": "https://xnuwa.app",
+				"documentation": "https://nuwaai.mintlify.app/xnuwa/overview",
+				"repository": "https://github.com/nuwa-protocol/xnuwa.app"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation", "repository"]
+			}
+		},
+		{
+			"slug": "x402-whitepaper",
+			"name": "x402 Whitepaper",
+			"description": "Official protocol specification and design rationale for the x402 payment standard.",
+			"primaryCategory": "learning-community",
+			"roles": [],
+			"integrationSide": "both",
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": { "documentationQuality": "comprehensive" },
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true
+			},
+			"links": {
+				"website": "https://www.x402.org/x402-whitepaper.pdf"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-26",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "daydreams-framework",
+			"name": "Daydreams",
+			"description": "The autonomous AI agent framework. Consumes x402 paywalled services to collaborate with other agents, paying for specialized data and capabilities.",
+			"primaryCategory": "client-integration",
+			"secondaryCategories": ["infrastructure-tooling"],
+			"roles": ["buyer-client", "agent-runtime-bridge"],
+			"integrationSide": "both",
+			"networks": ["base", "solana", "starknet"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://daydreams.systems",
+				"repository": "https://github.com/daydreamsai"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation", "repository"]
+			}
+		},
+		{
+			"slug": "eliza-os",
+			"name": "ElizaOS",
+			"description": "Multi-agent AI framework with native x402 support for autonomous payments, on-chain agent discovery (ERC-8004), and a marketplace to monetize agents.",
+			"primaryCategory": "client-integration",
+			"secondaryCategories": ["infrastructure-tooling"],
+			"roles": ["buyer-client", "seller-server", "agent-runtime-bridge"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://elizaos.ai",
+				"documentation": "https://docs.elizaos.ai",
+				"repository": "https://github.com/elizaOS"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation", "repository"]
+			}
+		},
+		{
+			"slug": "mogami-java-client",
+			"name": "Mogami Java Client SDK",
+			"description": "Java SDK for bringing x402 payments into applications. Handles authorization, expiration, and signatures for seamless payment flows.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client"],
+			"integrationSide": "client",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["java"],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://mogami.tech",
+				"repository": "https://github.com/mogami-tech"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "mogami-java-server",
+			"name": "Mogami Java Server SDK",
+			"description": "Turn any Spring Boot endpoint into a pay-per-call API with a single annotation. Handles payment verification, expiration, and signatures.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["java"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://mogami.tech"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "mogami-facilitator",
+			"name": "Mogami Facilitator",
+			"description": "Self-hostable x402 payment gateway as a Docker image. Verifies and settles transactions in real time with private key protection.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["java"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://mogami.tech"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "lucid-agents",
+			"name": "Lucid Agents Commerce SDK",
+			"description": "Bootstrap AI agents in 60 seconds that can pay, sell, and participate in agentic commerce. Drop-in adapters for Hono, Express, Next.js, and TanStack.",
+			"primaryCategory": "client-integration",
+			"secondaryCategories": ["infrastructure-tooling"],
+			"roles": ["buyer-client", "seller-server", "agent-runtime-bridge"],
+			"integrationSide": "both",
+			"networks": ["base", "solana", "starknet"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/daydreamsai/lucid-agents"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "x402-rs",
+			"name": "x402.rs (Rust SDK)",
+			"description": "A fully modular Rust SDK for building complex x402 payment integrations. Framework-agnostic with maximum composability and extensibility.",
+			"primaryCategory": "client-integration",
+			"secondaryCategories": ["infrastructure-tooling"],
+			"roles": ["buyer-client", "seller-server"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": ["rust"],
+				"hasMiddleware": true,
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/daydreamsai/x402-rs"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "ekai",
+			"name": "Ekai",
+			"description": "The universal context layer for your AI. Keep your context portable, persistent and yours across LLM models. Pay for inference using x402.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client"],
+			"integrationSide": "client",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://ekai.ai"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "oops402",
+			"name": "Oops!402",
+			"summary": "Remote MCP server for ChatGPT/Claude that enables x402 commerce: create a self-custodial wallet (OAuth → Lit PKP), discover paid services/agents, and pay + execute using USDC on Base without hardcoding vendors.",
+			"description": "Oops!402 is a hosted remote MCP server (https://oops402.com/mcp) designed for AI assistants like ChatGPT and Claude. After connecting via OAuth, it gives agents a toolset to (1) create/manage a self-custodial wallet using Lit PKPs bound to the user’s OAuth identity, (2) discover x402-protected resources via the Coinbase Facilitator “Bazaar” discovery API, (3) discover x402-capable agents via ERC-8004/Agent0 registries, and (4) execute x402 payments as part of the agent’s plan → run loop.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "wallet-key-management", "discovery"],
+			"integrationSide": "client",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"security": { "spendControls": true, "receiptLogging": true },
+			"links": {
+				"website": "https://oops402.com",
+				"repository": "https://github.com/Oops402/oops402",
+				"documentation": "https://github.com/Oops402/oops402/blob/main/README.md"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website"]
+			}
+		},
+		{
+			"slug": "latinum-chrome-extension",
+			"name": "Latinum Chrome Extension",
+			"description": "Browser extension that captures x402 payment requests, displays invoices, and enables wallet integration for payment-gated experiences.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "wallet-key-management"],
+			"integrationSide": "client",
+			"networks": ["base", "ethereum", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/Latinum-Agentic-Commerce/x402-chrome-extension"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "corbits-solana",
+			"name": "Corbits",
+			"description": "Solana-first SDK to implement x402 flows quickly. Multi-network, multi-token, multi-scheme support with Mallory mobile toolkit.",
+			"primaryCategory": "client-integration",
+			"secondaryCategories": ["facilitator"],
+			"roles": ["buyer-client", "seller-server", "facilitator"],
+			"integrationSide": "both",
+			"networks": ["solana", "base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://corbits.dev",
+				"documentation": "https://corbits.dev/docs"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "tokenmesa",
+			"name": "Tokenmesa",
+			"description": "Helps businesses launch service-backed tokens based on x402. Users pay through x402 with any token and auto convert to service token.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "seller-server"],
+			"integrationSide": "both",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://www.tokenmesa.com"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website"]
+			}
+		},
+		{
+			"slug": "ai-frens",
+			"name": "AI Frens",
+			"description": "Launch x402-compatible AI character tokens. Fans can stake for perks, send tips, and pay for fun x402 services provided by AI characters.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "seller-server"],
+			"integrationSide": "both",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://aifrens.lol"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website"]
+			}
+		},
+		{
+			"slug": "subnano",
+			"name": "Subnano",
+			"description": "Micropayment content platform enabling creators to earn instantly. Readers pay with fee-less Nano (XNO) for what they actually read.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "seller-server"],
+			"integrationSide": "both",
+			"networks": ["base"],
+			"assets": ["XNO"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://subnano.me/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website"]
+			}
+		},
+		{
+			"slug": "numbers-protocol",
+			"name": "Numbers Protocol",
+			"description": "Decentralized network for digital media provenance. Uses x402 for seamless payments for digital asset licensing and Receipt NFTs.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://numbersprotocol.io"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "x402-next",
+			"name": "@x402/next",
+			"description": "Next.js middleware for x402 payment verification and resource gating in App Router and Pages Router applications.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402.org",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "x402-paywall",
+			"name": "@x402/paywall",
+			"description": "Modular paywall package for x402. Create custom paywall variations with built-in support for EVM and Solana payment backends.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "daydreams-facilitator",
+			"name": "Daydreams Facilitator",
+			"description": "Production-ready payment settlement service for x402. Verifies cryptographic signatures and settles on EVM, SVM, and Starknet networks.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "solana", "starknet"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://facilitator.daydreams.systems",
+				"repository": "https://github.com/daydreamsai/facilitator"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "chaoschain-facilitator",
+			"name": "ChaosChain Facilitator",
+			"description": "Decentralized x402 facilitator with BFT-verified runtime on Chainlink CRE. Consensus proofs and ERC-8004 identity for agent reputation.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://facilitator.chaoscha.in",
+				"repository": "https://github.com/ChaosChain/chaoschain-x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "aurracloud",
+			"name": "AurraCloud",
+			"description": "x402-driven AI agent infrastructure. Create AI agents in minutes with hosted MCP tools, smart wallet functionality, and x402-gated inference.",
+			"primaryCategory": "infrastructure-tooling",
+			"secondaryCategories": ["facilitator"],
+			"roles": ["buyer-client", "seller-server", "facilitator", "agent-runtime-bridge"],
+			"integrationSide": "both",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402-facilitator.aurracloud.com"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website"]
+			}
+		},
+		{
+			"slug": "x402scan",
+			"name": "x402scan",
+			"description": "Community-built explorer for x402 transactions. Real-time tracking, resource discovery, wallet integration, and SQL API-powered analytics.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["discovery"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402scan.com",
+				"repository": "https://github.com/daydreamsai/x402scan"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["repository"]
+			}
+		},
+		{
+			"slug": "trusta-attestation",
+			"name": "Trusta Attestation",
+			"description": "Publish attestations by paying USDC on Base via x402 API. Supports users and agents publishing attestations without complex interactions.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://app.trustalabs.ai/attest",
+				"documentation": "https://trusta-labs.gitbook.io/trustaai"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website", "documentation"]
+			}
+		},
+		{
+			"slug": "zyte-api",
+			"name": "Zyte API",
+			"description": "Unified Web Scraping API for unblocking, browser rendering and extraction with x402 pay-per-page pricing.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "python"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://www.zyte.com",
+				"documentation": "https://python-zyte-api.readthedocs.io/en/stable/use/x402.html"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "openmind-x402",
+			"name": "OpenMind x402",
+			"description": "Built-in x402 input and action modules for robots. Give your robot full economic autonomy to buy electricity, transportation, and compute.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "agent-runtime-bridge"],
+			"integrationSide": "client",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "experimental",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": ["python"],
+				"documentationQuality": "adequate"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": false
+			},
+			"links": {
+				"website": "https://docs.openmind.org/robotics/coinbase-x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "axiom-kit",
+			"name": "AxiomKit",
+			"description": "Blockchain interaction framework integrating x402 for seamless payments within Sei network applications and AI agents.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "agent-runtime-bridge"],
+			"integrationSide": "client",
+			"networks": ["sei"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"documentation": "https://docs.sei.io/evm/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["documentation"]
+			}
+		},
+		{
+			"slug": "heurist-mesh",
+			"name": "Heurist Mesh",
+			"description": "Library of composable crypto skills for AI agents. Equip your AI with expert crypto analysis abilities with full x402 and MCP support.",
+			"primaryCategory": "client-integration",
+			"roles": ["buyer-client", "agent-runtime-bridge"],
+			"integrationSide": "client",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://mesh.heurist.ai/",
+				"documentation": "https://docs.heurist.ai/heurist-mesh/overview"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website", "documentation"]
+			}
+		},
+		{
+			"slug": "fluxa",
+			"name": "FluxA",
+			"description": "Permissionless deferred payment rails for x402. Fast, parallel stablecoin micropayments with on-chain batch settlement at scale.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://fluxapay.xyz"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website"]
+			}
+		},
+		{
+			"slug": "peac-protocol",
+			"name": "PEAC Protocol",
+			"description": "Cryptographic receipt layer for x402. Returns signed PEAC-Receipt headers binding payment proof to delivered response, verifiable offline.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "experimental",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"documentationQuality": "minimal"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "testnet",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": false
+			},
+			"security": { "receiptLogging": true },
+			"links": {
+				"website": "https://x402.peacprotocol.org",
+				"repository": "https://github.com/peacprotocol/peac"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website", "repository"]
+			}
+		},
+		{
+			"slug": "x402-secure",
+			"name": "x402-secure",
+			"description": "Real-time risk control for AI-driven x402 payments. Pre-payment agent risk checks and signal collection to prevent disputes and fraud.",
+			"primaryCategory": "infrastructure-tooling",
+			"roles": ["facilitator"],
+			"integrationSide": "infrastructure",
+			"networks": ["base", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "simple", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["python"],
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"security": { "spendControls": true },
+			"links": {
+				"website": "https://x402-secure.t54.ai/",
+				"repository": "https://github.com/t54-labs/x402-secure"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-27",
+				"verifiedFrom": ["website", "repository"]
+			}
+		},
+		{
+			"slug": "x402-org-facilitator",
+			"name": "x402.org Facilitator",
+			"description": "Default testnet facilitator operated by x402 Foundation. Supports Base Sepolia and Solana Devnet for testing and development without production requirements.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator-tier1", "testnet-facilitator"],
+			"integrationSide": "server",
+			"networks": ["base-sepolia", "solana-devnet"],
+			"assets": ["USDC"],
+			"readiness": "testnet",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "python", "go"],
+				"hasMiddleware": true,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "testnet",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": false
+			},
+			"links": {
+				"api": "https://x402.org/facilitator",
+				"website": "https://www.x402.org"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "cloudflare-x402",
+			"name": "Cloudflare x402",
+			"description": "Edge payment processing facilitator integrated into Cloudflare's global network. Co-founder of x402 Foundation with Coinbase. Executes payment logic at infrastructure layer.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator-tier1", "edge-computing", "foundation-member"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC", "stablecoins"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator", "edge-integration"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"documentation": "https://developers.cloudflare.com/agents/x402/",
+				"announcement": "https://blog.cloudflare.com/x402/",
+				"website": "https://blog.cloudflare.com/x402/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "nevermined-facilitator",
+			"name": "Nevermined Facilitator",
+			"description": "AI agent payment verification and settlement infrastructure on Base network. Specialized in AI agent payment processing.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator-tier2", "ai-agent-focused"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://nevermined.ai/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-rs-facilitator",
+			"name": "x402.rs Facilitator",
+			"description": "Independent open-source Rust facilitator. Self-hostable, auditable, and neutral by design. Supports multiple EVM and Solana chains with production-grade performance.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator-tier4", "open-source", "self-hosted"],
+			"integrationSide": "server",
+			"networks": ["solana", "base", "ethereum", "avalanche", "polygon", "multi-chain"],
+			"assets": ["USDC", "SPL", "ERC-20"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "3-7-days" },
+			"developerSupport": {
+				"sdks": ["rust"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/x402-rs/x402-rs",
+				"facilitator": "https://facilitator.x402.rs/",
+				"documentation": "https://docs.rs/x402-facilitator/latest/x402_facilitator/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "openfacilitator",
+			"name": "OpenFacilitator",
+			"description": "Free open-source facilitator with optional $5/month tier for custom domain and analytics. No technical skills required, unlimited requests, EVM + Solana mainnet support.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator-tier4", "open-source", "self-hosted", "free-tier"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "polygon", "solana", "evm-compatible"],
+			"assets": ["USDC", "SPL", "ERC-20"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://www.openfacilitator.io/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "worldfun-facilitator",
+			"name": "WorldFun Facilitator",
+			"description": "x402 facilitator that enables fee-free EIP-3009 payments in USDC and other ERC-20 tokens, handling verification and settlement on Base.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC", "ERC-20"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "basic"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "v2"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402.world.fun/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["official ecosystem listing"]
+			}
+		},
+		{
+			"slug": "altlayer-facilitator",
+			"name": "AltLayer Facilitator",
+			"description": "Hosted facilitator service at facilitator.altlayer.io that abstracts blockchain complexity. Part of AltLayer's x402 Suite with Gateway for decentralized agent hosting.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator-tier2", "agent-hosting"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "polygon"],
+			"assets": ["USDC", "stablecoins"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"api": "https://facilitator.altlayer.io/",
+				"documentation": "https://docs.altlayer.io/altlayer-documentation/x402-product-suite/facilitator"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "trustline",
+			"name": "Trustline",
+			"description": "Agent-native risk engine with decentralized Validator Agent Network (VAN). Comprehensive trust and risk management framework with institutional-grade security for AI agent payments.",
+			"primaryCategory": "security",
+			"roles": ["risk-engine", "validator-network", "compliance-framework"],
+			"integrationSide": "server",
+			"networks": ["base", "solana"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "3-7-days" },
+			"developerSupport": {
+				"sdks": ["python", "typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"documentation": "https://docs.t54.ai/docs/trustline",
+				"website": "https://www.t54.ai/",
+				"repository": "https://github.com/t54-labs/x402-secure"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "anchain-ai-mcp",
+			"name": "AnChain.AI MCP",
+			"description": "AML/sanctions screening for x402 using Model Context Protocol. Real-time compliance layer that screens counterparties against OFAC, FATF, and sanctions lists with sub-200ms on-chain risk checks.",
+			"primaryCategory": "compliance",
+			"roles": ["aml-screening", "sanctions-compliance", "mcp-integration"],
+			"integrationSide": "server",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "python"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server", "facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"blog": "https://www.anchain.ai/blog/x402",
+				"website": "https://www.anchain.ai/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "anchain-ai-aml",
+			"name": "AnChain.AI AML Platform",
+			"description": "AI-powered AML compliance platform for crypto. Blockchain intelligence with wallet screening, sanctions lists, entity intelligence, and compliance-grade audit trails.",
+			"primaryCategory": "compliance",
+			"roles": ["aml-platform", "blockchain-intelligence"],
+			"integrationSide": "server",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "3-7-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"platform": "https://aml.anchainai.com/",
+				"website": "https://www.anchain.ai/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-security-doc",
+			"name": "x402 Security Documentation",
+			"description": "Official security documentation for x402 protocol. Covers security considerations, threat models, best practices, and vulnerability reporting procedures.",
+			"primaryCategory": "documentation",
+			"roles": ["security-documentation", "best-practices"],
+			"integrationSide": "neutral",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["documentation"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"documentation": "https://github.com/coinbase/x402/blob/main/SECURITY.md",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "coinbase-bug-bounty",
+			"name": "Coinbase Bug Bounty Program",
+			"description": "HackerOne bug bounty program for reporting x402 vulnerabilities. Rewards for discovering and responsibly disclosing security issues in x402 protocol and implementations.",
+			"primaryCategory": "security",
+			"roles": ["bug-bounty", "vulnerability-disclosure"],
+			"integrationSide": "neutral",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "n/a" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["security"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"hackerone": "https://hackerone.com/coinbase"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "eip-3009",
+			"name": "EIP-3009 Standard",
+			"description": "TransferWithAuthorization standard enabling gasless USDC transfers. Implemented by Circle for USDC v2, allows facilitators to sponsor gas fees while users sign transfer authorizations off-chain.",
+			"primaryCategory": "standard",
+			"roles": ["eip-standard", "gasless-transfers", "compliance-standard"],
+			"integrationSide": "both",
+			"networks": ["ethereum", "base", "polygon", "avalanche", "evm-compatible"],
+			"assets": ["USDC", "EURC", "AUSD", "EIP-3009-tokens"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["specification"],
+				"facilitatorRequired": false,
+				"specVersion": "1.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"eip": "https://eips.ethereum.org/EIPS/eip-3009",
+				"x402Spec": "https://github.com/coinbase/x402/blob/main/specs/schemes/exact/scheme_exact_evm.md"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "eip-2612",
+			"name": "EIP-2612 Standard",
+			"description": "Permit extension for ERC-20 tokens enabling gasless approvals via signatures. Complements EIP-3009 for token authorization without gas costs.",
+			"primaryCategory": "standard",
+			"roles": ["eip-standard", "gasless-approvals", "compliance-standard"],
+			"integrationSide": "both",
+			"networks": ["ethereum", "base", "polygon", "avalanche", "evm-compatible"],
+			"assets": ["ERC-20", "EIP-2612-tokens"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["specification"],
+				"facilitatorRequired": false,
+				"specVersion": "1.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"eip": "https://eips.ethereum.org/EIPS/eip-2612"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "eip-7702",
+			"name": "EIP-7702 Standard",
+			"description": "Account abstraction standard enabling gasless settlement in x402 v2. Used by thirdweb facilitator for gasless transactions across 170+ EVM chains.",
+			"primaryCategory": "standard",
+			"roles": ["eip-standard", "account-abstraction", "gasless-settlement"],
+			"integrationSide": "both",
+			"networks": ["ethereum", "base", "polygon", "evm-compatible"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["specification"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"thirdwebDocs": "https://portal.thirdweb.com/x402/facilitator",
+				"thirdwebBlog": "https://blog.thirdweb.com/eip-7702/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "t54-labs-github",
+			"name": "t54 Labs GitHub Organization",
+			"description": "GitHub organization maintaining x402-secure and related security infrastructure. Open-source risk control tools for agent payments.",
+			"primaryCategory": "developer-tools",
+			"roles": ["open-source-org", "security-tools"],
+			"integrationSide": "both",
+			"networks": ["base", "solana"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["python", "typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/t54-labs/x402-secure",
+				"organization": "https://github.com/t54-labs"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "0x402-ai",
+			"name": "0x402.ai",
+			"description": "Premier cloud infrastructure for x402 that empowers anyone to become an x402 Facilitator in seconds with dedicated domains and isolated environments.",
+			"primaryCategory": "infrastructure",
+			"roles": ["facilitator-hosting", "cloud-infrastructure"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "solana", "multi-chain"],
+			"assets": ["USDC", "stablecoins"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://0x402.ai/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "altlayer",
+			"name": "AltLayer",
+			"description": "x402 gateway suite including facilitator and decentralized agent hosting. Provides x402 Facilitator for payment verification and settlement, plus x402 Gateway for processing payments.",
+			"primaryCategory": "infrastructure",
+			"roles": ["facilitator", "gateway", "agent-hosting"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum", "polygon", "multi-chain"],
+			"assets": ["USDC", "stablecoins"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator", "gateway"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://altlayer.io/",
+				"documentation": "https://docs.altlayer.io/altlayer-documentation/x402-product-suite",
+				"facilitator": "https://facilitator.altlayer.io/",
+				"gateway": "https://x402gateway.io"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "faremeter",
+			"name": "Faremeter",
+			"description": "Lightweight open-source x402 framework with client/middleware/server plugins. Plugin-based payment stack allowing agents and utilities to make web3 payments using web2 infrastructure.",
+			"primaryCategory": "sdk-framework",
+			"roles": ["framework", "middleware", "client-sdk", "server-sdk"],
+			"integrationSide": "both",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://faremeter.xyz/",
+				"repository": "https://github.com/faremeter/faremeter",
+				"documentation": "https://docs.corbits.dev/faremeter/overview"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-kit-rust",
+			"name": "x402-kit (Rust)",
+			"description": "Fully modular Rust SDK for complex x402 payment integrations. Framework-agnostic and easy-to-extend SDK built for high-performance payment implementations.",
+			"primaryCategory": "sdk-framework",
+			"roles": ["sdk", "rust-implementation"],
+			"integrationSide": "both",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "3-7-days" },
+			"developerSupport": {
+				"sdks": ["rust"],
+				"hasMiddleware": true,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/AIMOverse/x402-kit"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "quicknode-x402-rails",
+			"name": "QuickNode x402-rails",
+			"description": "Ruby gem for adding paywalls to Rails applications. Server-side Rails engine with middleware and controller helpers to easily paywall API endpoints.",
+			"primaryCategory": "sdk-framework",
+			"roles": ["sdk", "middleware", "ruby-gem"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "polygon"],
+			"assets": ["USDC", "stablecoins"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["ruby"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/quiknode-labs/x402-rails",
+				"documentation": "https://www.quicknode.com/guides/infrastructure/x402-payment-integration-with-rails"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "cascade",
+			"name": "Cascade",
+			"description": "Revenue distribution infrastructure for Solana and Base. First x402-native payment splitter enabling automatic splitting between contributors, partners, and platforms.",
+			"primaryCategory": "payment-infrastructure",
+			"roles": ["revenue-sharing", "payment-splitting"],
+			"integrationSide": "server",
+			"networks": ["solana", "base"],
+			"assets": ["USDC", "SOL", "SPL"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://cascade.fyi/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402r",
+			"name": "x402r",
+			"description": "Non-custodial refund and arbitration protocol for x402. Enables dispute resolution and refund mechanisms for x402 transactions.",
+			"primaryCategory": "payment-infrastructure",
+			"roles": ["refund-protocol", "arbitration"],
+			"integrationSide": "both",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "early-access",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "3-7-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "basic"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "testnet",
+				"isOpenSource": true,
+				"ossActivityLevel": "moderate",
+				"hasProductionUsers": false
+			},
+			"links": {
+				"website": "https://x402r.org/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "nevermined",
+			"name": "Nevermined",
+			"description": "AI agent payment processing and settlement infrastructure. Facilitator for payment verification and settlement on Base network.",
+			"primaryCategory": "payment-infrastructure",
+			"roles": ["facilitator", "payment-processing"],
+			"integrationSide": "server",
+			"networks": ["base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://nevermined.ai/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402jobs",
+			"name": "x402.jobs",
+			"description": "Visual workflow builder for chaining paid x402 resources. Set markup and publish endpoints anyone can pay to run.",
+			"primaryCategory": "workflow-automation",
+			"roles": ["workflow-builder", "automation"],
+			"integrationSide": "both",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402.jobs/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "proxy402",
+			"name": "Proxy402",
+			"description": "Turn URLs into paid content by Fewsats. Set a price, share your link, and collect payments instantly using x402 protocol for URL monetization.",
+			"primaryCategory": "content-paywall",
+			"roles": ["url-monetization", "paywall"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://proxy402.com/",
+				"repository": "https://github.com/Fewsats/proxy402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "zkstash",
+			"name": "zkStash",
+			"description": "Permissionless shared memory layer for agents with x402 payment support. Sovereign memory layer for agentic economy with built-in x402 protocol.",
+			"primaryCategory": "memory-storage",
+			"roles": ["memory-layer", "agent-infrastructure"],
+			"integrationSide": "both",
+			"networks": ["solana", "base"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "python"],
+				"hasMiddleware": true,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://zkstash.ai/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "mcpay",
+			"name": "MCPay",
+			"description": "Build and monetize MCP servers. Open-source infrastructure for MCP and x402. Design, preview, deploy MCP servers and instantly monetize with per-call payments.",
+			"primaryCategory": "mcp-infrastructure",
+			"roles": ["mcp-server", "monetization-platform"],
+			"integrationSide": "server",
+			"networks": ["base", "sei", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://mcpay.tech/",
+				"documentation": "https://docs.mcpay.tech/",
+				"repository": "https://github.com/microchipgnu/mcpay"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402station",
+			"name": "x402station",
+			"description": "Leading x402 analytics platform with advanced UI. Real-time service monitoring with 200+ APIs across categories.",
+			"primaryCategory": "discovery-analytics",
+			"roles": ["analytics-platform", "service-monitoring", "discovery"],
+			"integrationSide": "neutral",
+			"networks": ["base", "base-sepolia"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["discovery"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://x402station.com",
+				"about": "https://x402station.com/about"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "dapplooker-ai",
+			"name": "DappLooker AI",
+			"description": "On-chain intelligence APIs with native x402 support. Real-time blockchain data intelligence for autonomous agents.",
+			"primaryCategory": "developer-tools",
+			"roles": ["data-intelligence", "api-provider"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "polygon", "solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "python"],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://dapplooker.ai/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "meridian",
+			"name": "Meridian",
+			"description": "Multi-chain facilitator with developer-first features. Payment rails for the agent economy with instant USDC settlements and AI agent interoperability.",
+			"primaryCategory": "multi-chain-router",
+			"roles": ["facilitator", "payment-rails"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum", "evm-compatible"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript"],
+				"hasMiddleware": true,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://mrdn.finance/",
+				"repository": "https://github.com/meridian-protocol/demo"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "relai",
+			"name": "RelAI",
+			"description": "Monetize APIs with x402 micropayments across multiple networks. API monetization marketplace enabling pay-per-use models.",
+			"primaryCategory": "marketplace-infrastructure",
+			"roles": ["api-marketplace", "monetization"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum", "polygon", "solana"],
+			"assets": ["USDC", "stablecoins"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://relai.fi/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-github-repository",
+			"name": "x402 GitHub Repository",
+			"description": "Official open-source implementation of x402 - an open standard for internet native payments built on HTTP. Network, token, and currency agnostic payment protocol.",
+			"primaryCategory": "protocol-specification",
+			"roles": ["protocol-core", "documentation", "sdk-provider"],
+			"integrationSide": "both",
+			"networks": [
+				"base",
+				"base-sepolia",
+				"ethereum",
+				"polygon",
+				"solana",
+				"avalanche",
+				"bnb-chain"
+			],
+			"assets": ["USDC", "USDT", "ERC-20", "SPL"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript", "python", "go", "java", "rust"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server", "facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "very-active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://www.x402.org",
+				"documentation": "https://docs.x402.org",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-foundation",
+			"name": "x402 Foundation",
+			"description": "Official foundation established by Coinbase and Cloudflare in September 2025 to promote x402 as the universal standard for internet-native payments and AI-driven commerce.",
+			"primaryCategory": "governance",
+			"roles": ["protocol-governance", "standards-body", "ecosystem-coordinator"],
+			"integrationSide": "neutral",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "n/a", "timeLabel": "n/a" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["governance"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://www.x402.org",
+				"announcement": "https://blog.cloudflare.com/x402/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-ecosystem-directory",
+			"name": "x402 Ecosystem Directory",
+			"description": "Official curated directory of 108+ projects, tools, and applications built on x402 protocol.",
+			"primaryCategory": "discovery",
+			"roles": ["ecosystem-directory", "project-showcase"],
+			"integrationSide": "neutral",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["discovery"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://www.x402.org/ecosystem"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-documentation",
+			"name": "x402 Documentation",
+			"description": "Official GitBook-based documentation site covering protocol concepts, implementation guides, client/server interactions, facilitator architecture, and use cases.",
+			"primaryCategory": "documentation",
+			"roles": ["documentation", "learning-resource"],
+			"integrationSide": "both",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["documentation"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://docs.x402.org",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-v2-launch",
+			"name": "x402 V2 Protocol Launch",
+			"description": "Major protocol upgrade released December 11, 2025, introducing multi-chain support by default, modular architecture, wallet-based access control, and automatic API discovery.",
+			"primaryCategory": "protocol-specification",
+			"roles": ["protocol-upgrade", "specification"],
+			"integrationSide": "both",
+			"networks": ["base", "solana", "ethereum", "multi-chain"],
+			"assets": ["USDC", "stablecoins", "legacy-payments"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "python", "go", "java"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server", "facilitator"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "very-active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"announcement": "https://www.x402.org/writing/x402-v2-launch",
+				"repository": "https://github.com/coinbase/x402",
+				"documentation": "https://docs.x402.org"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "cdp-x402-documentation",
+			"name": "CDP x402 Documentation",
+			"description": "Coinbase Developer Platform's official documentation for x402 protocol integration, covering core concepts, quickstart guides, embedded wallet integration, and SDKs.",
+			"primaryCategory": "documentation",
+			"roles": ["documentation", "sdk-provider", "learning-resource"],
+			"integrationSide": "both",
+			"networks": ["base", "base-sepolia", "ethereum", "solana"],
+			"assets": ["USDC", "stablecoins"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": ["typescript", "go"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "both",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"website": "https://docs.cdp.coinbase.com/x402/welcome",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-payment-schemes",
+			"name": "x402 Payment Schemes Specification",
+			"description": "Technical specification for different x402 payment flow types including exact payments, deferred settlements, and multi-chain payment schemes.",
+			"primaryCategory": "protocol-specification",
+			"roles": ["specification", "protocol-core"],
+			"integrationSide": "both",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["specification"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"specification": "https://github.com/coinbase/x402/tree/main/specs/schemes",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-evm-implementation-spec",
+			"name": "x402 EVM Implementation Specification",
+			"description": "Detailed technical specification for implementing x402 exact payment scheme on Ethereum Virtual Machine compatible chains.",
+			"primaryCategory": "protocol-specification",
+			"roles": ["specification", "evm-integration"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum", "polygon", "avalanche", "bnb-chain", "evm-compatible"],
+			"assets": ["ERC-20", "USDC", "EIP-3009", "EIP-2612"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["specification"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"specification": "https://github.com/coinbase/x402/blob/main/specs/schemes/exact/scheme_exact_evm.md",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-protocol-specs",
+			"name": "x402 Protocol Specifications",
+			"description": "Complete technical specifications directory containing all protocol documentation including payment schemes, network implementations, and facilitator requirements.",
+			"primaryCategory": "protocol-specification",
+			"roles": ["specification", "protocol-core", "documentation"],
+			"integrationSide": "both",
+			"networks": ["network-agnostic"],
+			"assets": ["any"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "advanced", "timeLabel": "reference-only" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["specification"],
+				"facilitatorRequired": false,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"specification": "https://github.com/coinbase/x402/tree/main/specs",
+				"repository": "https://github.com/coinbase/x402",
+				"documentation": "https://docs.x402.org"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "coinbase-x402-npm",
+			"name": "@coinbase/x402",
+			"description": "Official Coinbase facilitator package for TypeScript/JavaScript. Core NPM package providing client and server utilities for x402 payments.",
+			"primaryCategory": "client-integration",
+			"roles": ["sdk", "npm-package", "official-sdk"],
+			"integrationSide": "both",
+			"networks": ["base", "solana", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": false,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "very-active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"npm": "https://www.npmjs.com/package/@coinbase/x402",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-solana",
+			"name": "x402-solana",
+			"description": "Solana client/server implementation for x402. Complete Solana support with SPL token handling and sub-second settlement.",
+			"primaryCategory": "client-integration",
+			"roles": ["sdk", "npm-package", "solana-specific"],
+			"integrationSide": "both",
+			"networks": ["solana", "solana-devnet"],
+			"assets": ["USDC", "SPL", "Token-2022"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"npm": "https://www.npmjs.com/package/x402-solana",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-evm",
+			"name": "@x402/evm",
+			"description": "EVM implementation with EIP-3009 support. Enables gasless USDC transfers on any EVM-compatible chain with TransferWithAuthorization.",
+			"primaryCategory": "client-integration",
+			"roles": ["sdk", "npm-package", "evm-specific"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum", "polygon", "avalanche", "evm-compatible"],
+			"assets": ["USDC", "ERC-20", "EIP-3009-tokens"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"npm": "https://www.npmjs.com/package/@x402/evm",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-mcp",
+			"name": "x402-mcp",
+			"description": "MCP integration for paid tools by Vercel. Enables Model Context Protocol servers to monetize tool usage with x402 per-call payments.",
+			"primaryCategory": "client-integration",
+			"roles": ["mcp-integration", "npm-package", "monetization"],
+			"integrationSide": "server",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"npm": "https://www.npmjs.com/package/x402-mcp",
+				"blog": "https://vercel.com/blog/introducing-x402-mcp-open-protocol-payments-for-mcp-tools"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-got",
+			"name": "x402-got",
+			"description": "Got HTTP client integration for x402. Extends the popular Got library with automatic x402 payment handling.",
+			"primaryCategory": "client-integration",
+			"roles": ["client-sdk", "npm-package", "http-client"],
+			"integrationSide": "client",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "trivial", "timeLabel": "under-1-hour" },
+			"developerSupport": {
+				"sdks": ["typescript", "javascript"],
+				"hasMiddleware": false,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"npm": "https://www.npmjs.com/package/x402-got",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-python-sdk",
+			"name": "x402 Python SDK",
+			"description": "Official Python SDK with FastAPI/Flask middleware. Complete Python implementation for building x402-enabled APIs and clients.",
+			"primaryCategory": "client-integration",
+			"roles": ["sdk", "python-package", "official-sdk"],
+			"integrationSide": "both",
+			"networks": ["base", "solana", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["python"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"pypi": "https://pypi.org/project/x402/",
+				"repository": "https://github.com/coinbase/x402"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-go-sdk",
+			"name": "x402 Go SDK",
+			"description": "Official Go implementation for x402. Production-ready Go SDK for building payment-gated services and clients.",
+			"primaryCategory": "client-integration",
+			"roles": ["sdk", "go-package", "official-sdk"],
+			"integrationSide": "both",
+			"networks": ["base", "solana", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["go"],
+				"hasMiddleware": true,
+				"documentationQuality": "comprehensive"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "active",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/coinbase/x402/tree/main/go"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "x402-java-sdk",
+			"name": "x402 Java SDK",
+			"description": "Official Java implementation for x402. Enterprise-grade Java SDK for building payment-gated APIs and clients.",
+			"primaryCategory": "client-integration",
+			"roles": ["sdk", "java-package", "official-sdk"],
+			"integrationSide": "both",
+			"networks": ["base", "ethereum"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"integrationComplexity": { "level": "intermediate", "timeLabel": "1-3-days" },
+			"developerSupport": {
+				"sdks": ["java"],
+				"hasMiddleware": true,
+				"documentationQuality": "good"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": true,
+				"ossActivityLevel": "moderate",
+				"hasProductionUsers": true
+			},
+			"links": {
+				"repository": "https://github.com/coinbase/x402/tree/main/java"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-28",
+				"verifiedFrom": ["web-search", "documentation"]
+			}
+		},
+		{
+			"slug": "kobaru",
+			"name": "Kobaru",
+			"description": "Micropayment facilitator implementing x402 payment flows with APIs for supported payment kinds, verification, and settlement.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "server",
+			"networks": ["base", "solana", "skale"],
+			"assets": [],
+			"readiness": "production",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-days" },
+			"developerSupport": {
+				"sdks": [],
+				"hasMiddleware": false,
+				"documentationQuality": "basic"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator"],
+				"facilitatorRequired": false,
+				"specVersion": "v2"
+			},
+			"maturitySignals": {
+				"environment": "production",
+				"isOpenSource": false,
+				"hasProductionUsers": false
+			},
+			"links": {
+				"website": "https://kobaru.io/",
+				"documentation": "https://docs.kobaru.io/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-29",
+				"verifiedFrom": ["official documentation", "homepage"]
+			}
+		},
+		{
+			"slug": "4mica",
+			"name": "4Mica",
+			"description": "Web3 payment infrastructure providing credit-backed settlement and facilitator support for x402 payment flows.",
+			"primaryCategory": "facilitator",
+			"roles": ["facilitator"],
+			"integrationSide": "both",
+			"networks": [],
+			"assets": [],
+			"readiness": "experimental",
+			"integrationComplexity": { "level": "moderate", "timeLabel": "1-2-weeks" },
+			"developerSupport": {
+				"sdks": ["rust"],
+				"hasMiddleware": true,
+				"documentationQuality": "basic"
+			},
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["facilitator", "client", "server"],
+				"facilitatorRequired": true,
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "testnet",
+				"isOpenSource": false,
+				"hasProductionUsers": false
+			},
+			"links": {
+				"website": "https://4mica.xyz/",
+				"documentation": "https://docs.4mica.xyz/"
+			},
+			"verification": {
+				"status": "verified",
+				"lastVerified": "2026-01-29",
+				"verifiedFrom": ["official documentation", "homepage"]
+			}
+		}
+	]
+}

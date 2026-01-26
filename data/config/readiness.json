@@ -1,0 +1,32 @@
+{
+	"production": {
+		"label": "Production",
+		"color": "zinc",
+		"bgClass": "bg-zinc-900",
+		"icon": "CircleCheck"
+	},
+	"testnet": {
+		"label": "Testnet",
+		"color": "zinc",
+		"bgClass": "bg-zinc-400",
+		"icon": "CircleDot"
+	},
+	"experimental": {
+		"label": "Experimental",
+		"color": "zinc",
+		"bgClass": "bg-zinc-500",
+		"icon": "FlaskConical"
+	},
+	"deprecated": {
+		"label": "Deprecated",
+		"color": "zinc",
+		"bgClass": "bg-zinc-600",
+		"icon": "CircleX"
+	},
+	"stalled": {
+		"label": "Stalled",
+		"color": "zinc",
+		"bgClass": "bg-zinc-700",
+		"icon": "CircleMinus"
+	}
+}

@@ -1,0 +1,32 @@
+[
+	{
+		"label": "Overview",
+		"href": "/",
+		"icon": "Home",
+		"variant": "default"
+	},
+	{
+		"label": "Stack",
+		"href": "/stack",
+		"icon": "Layers",
+		"variant": "outline"
+	},
+	{
+		"label": "Ecosystem",
+		"href": "/ecosystem",
+		"icon": "Disc2",
+		"variant": "outline"
+	},
+	{
+		"label": "Developer Report",
+		"href": "/developer-report",
+		"icon": "GitGraph",
+		"variant": "outline"
+	},
+	{
+		"label": "Methodology",
+		"href": "/methodology",
+		"icon": "Cpu",
+		"variant": "outline"
+	}
+]

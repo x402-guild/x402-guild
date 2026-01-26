@@ -1,0 +1,30 @@
+{
+	"benefits": [
+		{
+			"title": "Faster integration for sellers",
+			"description": "Less on-chain infrastructure required to get started"
+		},
+		{
+			"title": "Consistent verification and settlement",
+			"description": "Standardized operations across different payment types"
+		},
+		{
+			"title": "Clear separation of concerns",
+			"description": "Service logic stays separate from payments infrastructure"
+		}
+	],
+	"tradeoffs": [
+		{
+			"title": "Trust assumptions and operational dependencies",
+			"description": "Understand who you rely on and what happens if they fail"
+		},
+		{
+			"title": "Latency and retry behavior under load",
+			"description": "Know how the facilitator performs at scale"
+		},
+		{
+			"title": "Fees/pricing and chain/token coverage",
+			"description": "Check supported networks, assets, and cost structure"
+		}
+	]
+}

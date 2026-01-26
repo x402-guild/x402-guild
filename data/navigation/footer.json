@@ -1,0 +1,15 @@
+[
+	{
+		"title": "Explore",
+		"links": [
+			{ "label": "Stack", "href": "/stack" },
+			{ "label": "Ecosystem", "href": "/ecosystem" },
+			{ "label": "Developer Report", "href": "/developer-report" },
+			{ "label": "Methodology", "href": "/methodology" }
+		]
+	},
+	{
+		"title": "Community",
+		"links": [{ "label": "GitHub", "href": "https://github.com/x402", "external": true }]
+	}
+]

@@ -1,0 +1,13 @@
+[
+	{ "value": "base", "label": "Base", "color": "#2563eb" },
+	{ "value": "base-sepolia", "label": "Base Sepolia", "color": "#3b82f6" },
+	{ "value": "ethereum", "label": "Ethereum", "color": "#60a5fa" },
+	{ "value": "solana", "label": "Solana", "color": "#71717a" },
+	{ "value": "solana-devnet", "label": "Solana Devnet", "color": "#a1a1aa" },
+	{ "value": "polygon", "label": "Polygon", "color": "#52525b" },
+	{ "value": "arbitrum", "label": "Arbitrum", "color": "#93c5fd" },
+	{ "value": "optimism", "label": "Optimism", "color": "#3f3f46" },
+	{ "value": "avalanche", "label": "Avalanche", "color": "#27272a" },
+	{ "value": "sei", "label": "Sei", "color": "#18181b" },
+	{ "value": "starknet", "label": "Starknet", "color": "#09090b" }
+]

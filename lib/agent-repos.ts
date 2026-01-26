@@ -1,0 +1,58 @@
+import type { AgentRepo } from '@/types'
+
+export const agentRepos: AgentRepo[] = [
+	{
+		name: 'daydreamsai/lucid-agents',
+		stars: 147,
+		lang: 'TypeScript',
+		commits30d: 13,
+		commits90d: '100+',
+		contributors: 2,
+		focus: 'Commerce SDK',
+	},
+	{
+		name: 'google-agentic-commerce/a2a-x402',
+		stars: 425,
+		lang: 'Python',
+		commits30d: 0,
+		commits90d: 9,
+		contributors: 3,
+		focus: 'A2A Protocol',
+	},
+	{
+		name: 'microchipgnu/MCPay',
+		stars: 80,
+		lang: 'TypeScript',
+		commits30d: 1,
+		commits90d: 67,
+		contributors: 2,
+		focus: 'MCP + x402',
+	},
+	{
+		name: 'AnkanMisra/MicroAI-Paygate',
+		stars: 21,
+		lang: 'Go',
+		commits30d: 86,
+		commits90d: '100+',
+		contributors: 9,
+		focus: 'AI Microservices',
+	},
+	{
+		name: 'nuwa-protocol/x402-exec',
+		stars: 13,
+		lang: 'TypeScript',
+		commits30d: 41,
+		commits90d: '100+',
+		contributors: 6,
+		focus: 'Settlement',
+	},
+	{
+		name: 'daydreamsai/facilitator',
+		stars: 14,
+		lang: 'TypeScript',
+		commits30d: 32,
+		commits90d: 84,
+		contributors: 3,
+		focus: 'Payment Settlement',
+	},
+]

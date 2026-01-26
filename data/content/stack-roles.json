@@ -1,0 +1,25 @@
+{
+	"roles": [
+		{
+			"icon": "User",
+			"title": "Client (Buyer)",
+			"description": "Sends requests, handles payment-required challenges, constructs payments, retries automatically, and records receipts (where supported)."
+		},
+		{
+			"icon": "Server",
+			"title": "Service (Seller)",
+			"description": "Defines pricing/policies, issues payment-required challenges, verifies payments (directly or via a facilitator), and returns resources."
+		},
+		{
+			"icon": "Workflow",
+			"title": "Facilitator (Verifier/Settler)",
+			"description": "Offloads payment verification and settlement, simplifying service operations and reducing on-chain complexity for sellers."
+		}
+	],
+	"checklist": [
+		"Define pricing units (per-call, per-token, per-action) and enforce idempotency",
+		"Implement retry-safe request handling",
+		"Provide clear receipts/logs for auditability (where supported)",
+		"Prefer explicit scoping of client permissions and spend limits"
+	]
+}
