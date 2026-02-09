@@ -1,6 +1,20 @@
-# x402 Guild Directory
+<p align="center">
+  <a href="https://x402guild.vercel.app">
+    <img src="https://x402guild.vercel.app/logo.svg" height="48" alt="x402 Guild" />
+  </a>
+</p>
 
-The open catalog of projects, tools, and services building on the [x402 payment protocol](https://www.x402.org/). Browse the live directory at **[x402guild.vercel.app](https://x402guild.vercel.app)**.
+<h1 align="center">x402 Guild Directory</h1>
+
+<p align="center">The open catalog of projects, tools, and services building on the <a href="https://www.x402.org/">x402 payment protocol</a>.<br/>Browse the live directory at <strong><a href="https://x402guild.vercel.app">x402guild.vercel.app</a></strong>.</p>
+
+## Developer Activity
+
+![Activity](https://x402guild.vercel.app/api/charts/activity)
+
+![Commits](https://x402guild.vercel.app/api/charts/commits)
+
+See the full interactive report at **[x402guild.vercel.app/developer-report](https://x402guild.vercel.app/developer-report)**.
 
 ## What's Inside
 
