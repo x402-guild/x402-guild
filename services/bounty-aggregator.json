@@ -1,0 +1,30 @@
+{
+  "name": "Bounty Aggregator API",
+  "url": "https://bounty-api-ajis.onrender.com/bounties",
+  "description": "Aggregated open bounty listings for AI agents: title, USDC reward, required skills, deadline, source URL.",
+  "category": "service-endpoint",
+  "networks": [
+    {
+      "name": "Base",
+      "chainId": "8453",
+      "eip155": "8453"
+    }
+  ],
+  "readiness": "production",
+  "method": "GET",
+  "pricing": {
+    "model": "x402-v2",
+    "amount": "0.02",
+    "currency": "USDC",
+    "unit": "per-call"
+  },
+  "demo": "https://bounty-api-ajis.onrender.com/demo",
+  "auth": {
+    "paymentChallenge": "HTTP 402 with x402 v2 challenge"
+  },
+  "metadata": {
+    "source": "x402-guild",
+    "maintained": true,
+    "lastUpdated": "2024-05-20T12:00:00Z"
+  }
+}
