@@ -94,5 +94,6 @@ export const faviconMap: Record<string, string> = {
 	"x402-go-sdk": "https://github.com/favicon.ico",
 	"x402-java-sdk": "https://github.com/favicon.ico",
 	"kobaru": "https://kobaru.io/icon.svg",
-	"4mica": "https://4mica.xyz/icon.png?icon.86bf5499.png"
+	"4mica": "https://4mica.xyz/icon.png?icon.86bf5499.png",
+	"humanshot-geo-probe": "https://humanshot.dev/icon.png"
 }
