@@ -572,6 +572,40 @@
 			}
 		},
 		{
+			"slug": "humanshot-geo-probe",
+			"name": "HumanShot GEO Probe",
+			"description": "Run ChatGPT web searches from South Korea, Japan, or the United States and receive the answer and available source links. POST /v1/chat costs 0.06 USDC per request via x402 v2 exact on Solana mainnet.",
+			"primaryCategory": "service-endpoint",
+			"roles": ["seller-server"],
+			"integrationSide": "server",
+			"networks": ["solana"],
+			"assets": ["USDC"],
+			"readiness": "production",
+			"x402Integration": {
+				"supported": true,
+				"supportedSides": ["server"],
+				"facilitatorRequired": true,
+				"facilitatorName": "Coinbase Developer Platform",
+				"specVersion": "2.0"
+			},
+			"maturitySignals": {
+				"environment": "mainnet",
+				"isOpenSource": false
+			},
+			"links": {
+				"website": "https://humanshot.dev",
+				"documentation": "https://humanshot.dev/openapi.json",
+				"favicon": "https://humanshot.dev/icon.png"
+			},
+			"verification": {
+				"status": "pending",
+				"lastVerified": "2026-12-01",
+				"verifiedFrom": ["documentation", "live endpoint"],
+				"notes": "An unsigned POST to the endpoint returned HTTP 402 and quoted 0.06 USDC on Solana mainnet."
+			},
+			"sources": ["https://humanshot.dev/v1/chat", "https://humanshot.dev/.well-known/x402.json"]
+		},
+		{
 			"slug": "daydreams-router",
 			"name": "Daydreams Router",
 			"description": "x402-enabled LLM inference router supporting all major providers for pay-per-inference nanoservices.",
